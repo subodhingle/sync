@@ -2,7 +2,7 @@
 
 SyncWave turns a group of Android phones and iPhones into synchronized speakers for a recording you select. One phone hosts the timeline. Each speaker buffers locally, measures the host clock and schedules native rendering. No account, cloud service, bundled music or internet connection is required during use.
 
-**Development build.** A desktop test runs the Flutter session coordinator with three encrypted peers and silent output adapters. Phone-to-phone acoustic accuracy, Bluetooth interoperability, long background sessions and iOS compilation are still unverified. See [progress and limitations](PROGRESS.md).
+**Development build.** A desktop test runs the Flutter session coordinator with three encrypted peers and silent output adapters. Android emulator checks cover startup, navigation and silent scheduled playback using the real native bridge. Phone-to-phone acoustic accuracy, Bluetooth interoperability, long background sessions and iOS compilation are still unverified. See [progress and limitations](PROGRESS.md).
 
 ## First party
 
@@ -81,7 +81,7 @@ flutter test --dart-define=SW_NATIVE=true -r expanded
 python -B scripts/test_timing_report.py
 ```
 
-The default test command skips the separate native-library session test. For a connected phone run `flutter test integration_test/offline_test.dart -d DEVICE_ID`. Automated tests use only silent buffers and timing data. For audible testing supply your own authorized recordings and follow the [physical device checklist](docs/DEVICE_TESTS.md).
+The default test command skips the separate native-library session test. For a connected phone or Android emulator run `flutter test integration_test/offline_test.dart -d DEVICE_ID`. This checks onboarding or an existing installation, library navigation, the native clock ABI, decoding, scheduling, pause and seek. The native decoder test creates a temporary WAV container of zero-valued samples and deletes it after the test. Automated tests use only silent buffers and timing data. For audible testing supply your own authorized recordings and follow the [physical device checklist](docs/DEVICE_TESTS.md).
 
 ## Engineering notes
 

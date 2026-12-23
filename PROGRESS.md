@@ -18,7 +18,9 @@
 | Flutter test with SW_NATIVE | 25 passed, including three app coordinators using a real C++ clock DLL, encrypted local sockets, SQLite, synthetic offsets and silent adapters. |
 | Native CTest | 2 passed in Debug, including a [one-hour clock simulation](docs/SIMULATION.md) and silent renderer checks. |
 | Physical report utility | 3 Python tests passed. |
-| Android compilation | Independent Kotlin, resources and NDK checks passed. Full package validation in progress. |
+| Android debug package | A clean checkout built with API 37 and NDK 28.2.13676358. APK signature and archive integrity passed. Clock, audio, SQLite and Opus shared libraries verified for arm64-v8a, armeabi-v7a and x86_64. |
+| Android release bundle | `flutter build appbundle --release` passed. Verified archive integrity, manifest, classes, bundle configuration and four required native libraries on all three ABIs. The AAB is unsigned and requires an upload key for Play distribution. |
+| Android emulator | Two integration tests passed on an isolated Android 16.1 x86_64 emulator. The checks covered app startup, navigation, calibration controls, native FFI clock lookup, decoder preparation, playback progress and scheduled pause with a seek using a silent buffer. |
 | iOS compilation | Not run. Swift syntax and Apple project XML checked on Windows. Requires macOS and Xcode. |
 | Phone runs | Not run. No acoustic, real BLE timing, battery, locked-screen or capacity results. |
 
@@ -28,4 +30,15 @@
 2. Validate real permissions, reconnect behavior, QR scanning, GATT limits and background execution on supported Android and iOS versions. A busy network, a suspended phone or a missing BLE file can delay the barrier. Remove unready members to proceed.
 3. Current transfer requires a complete verified local file. Opus packets are prebuffered, with a canonical 48 kHz stereo PCM16 WAV input restriction. General live progressive playback and gapless switching between separate files remain open. Decoder and surround channel layouts vary by device.
 4. The remote transport delegate does not take over the server, session secrets or host queue. Full host migration is outstanding. Visual positioning does not model room acoustics. Estimated output timing is not a microphone measurement.
-5. Complete signing, store metadata, dependency and independent security review before public binary distribution.
+5. Complete signing, store metadata, dependency and independent security review before public binary distribution. The pinned bluetooth_low_energy_android and nsd_android packages still apply the legacy Kotlin Gradle plugin. Flutter warns that later SDKs may require updated versions. Use the tested SDK and recheck before upgrading.
+
+## Build notes
+
+The Android builds used revision `6ddefe3` and the official checksum-verified Gradle 9.5 binary distribution cached locally. The follow-up changes cover tests and documentation only. The APK and App Bundle are local deliverables. They are excluded from the public source tree.
+
+| File | Size in bytes | SHA-256 |
+| --- | ---: | --- |
+| SyncWave-debug.apk | 203226366 | `5f79f654e92a671e8484bbf415e36f73f3db8ad4975e367cca83dbbd4355e7a3` |
+| SyncWave-release-unsigned.aab | 76823312 | `f3e32839d283a6963e39bdeb7c7e3761b728dc5bbac5f6b5f8d7d8a55ed17dc6` |
+
+Build release artifacts with `flutter build appbundle --release` so Flutter generates a release-specific plugin registry. Skipping package preparation immediately after debug tests can retain a reference to the development-only integration_test plugin.
