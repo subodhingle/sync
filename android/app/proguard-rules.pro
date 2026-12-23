@@ -1,0 +1,1 @@
+-keep class io.syncwave.syncwave.NativeAudio { *; }
