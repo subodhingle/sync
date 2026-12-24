@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'config/theme.dart';
 import 'features/devices/devices.dart';
+import 'features/devices/outputs.dart';
 import 'features/diagnostics/diagnostics.dart';
 import 'features/home/home.dart';
 import 'features/player/player.dart';
@@ -40,6 +41,7 @@ final _pages = <_Page>[
   ('/home', 'SyncWave', Dashboard.new),
   ('/library', 'Music library', MusicLibrary.new),
   ('/devices', 'Devices', Devices.new),
+  ('/outputs', 'Bluetooth speakers', BluetoothSpeakers.new),
   ('/settings', 'Settings', Settings.new),
   ('/permissions', 'Permissions', Permissions.new),
   ('/create', 'Create Party', CreateParty.new),
@@ -158,6 +160,12 @@ class _Frame extends ConsumerWidget {
               )
             : Text(page.$2),
         actions: [
+          if (tab == 2 || page.$1 == '/player')
+            IconButton(
+              icon: const Icon(Icons.speaker_group_outlined),
+              tooltip: 'Bluetooth speakers',
+              onPressed: () => context.push('/outputs'),
+            ),
           if (tab == 0)
             IconButton(
               icon: const Icon(Icons.tune_rounded),

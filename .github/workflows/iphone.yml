@@ -56,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           binary=build/ios/iphoneos/Runner.app/Runner
-          xcrun lipo -verify_arch arm64 "$binary"
+          xcrun lipo "$binary" -verify_arch arm64
           xcrun nm -gU "$binary" > "$RUNNER_TEMP/exports.txt"
           for sym in sw_create sw_destroy sw_sample; do
             grep -E " _${sym}$" "$RUNNER_TEMP/exports.txt"

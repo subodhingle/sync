@@ -1,7 +1,7 @@
 name: syncwave
 description: Offline, scheduled playback on a group of phones.
 publish_to: none
-version: 0.1.0+1
+version: 0.2.0+2
 environment:
   sdk: ^3.14.0
   flutter: ">=3.50.0"

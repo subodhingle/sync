@@ -1,1 +1,4 @@
 #include "Generated.xcconfig"
+// Dart FFI resolves the clock symbols from the running app by name.
+STRIP_STYLE = non-global
+OTHER_LDFLAGS = $(inherited) -Wl,-export_dynamic -Wl,-u,_sw_create -Wl,-u,_sw_destroy -Wl,-u,_sw_sample

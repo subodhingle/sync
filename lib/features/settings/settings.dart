@@ -278,7 +278,7 @@ class Settings extends StatelessWidget {
         onPressed: () => showLicensePage(
           context: context,
           applicationName: 'SyncWave',
-          applicationVersion: '0.1.0',
+          applicationVersion: '0.2.0',
           applicationLegalese: '© 2026 SyncWave contributors · GPL-3.0-only',
           applicationIcon: const WaveMark(size: 58),
         ),

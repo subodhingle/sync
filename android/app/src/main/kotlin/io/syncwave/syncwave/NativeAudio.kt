@@ -2,7 +2,8 @@ package io.syncwave.syncwave
 
 internal object NativeAudio {
     init { System.loadLibrary("syncwave_audio") }
-    external fun create(rate: Int, channels: Int, frames: Long): Long
+    external fun create(rate: Int, channels: Int, frames: Long, deviceId: Int = 0): Long
+    external fun routed(handle: Long): IntArray
     external fun close(handle: Long)
     external fun demand(handle: Long): Long
     external fun supply(handle: Long, frame: Long, buffer: FloatArray, count: Int): Boolean

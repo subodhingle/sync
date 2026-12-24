@@ -145,6 +145,16 @@ class Dashboard extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
+          const Panel(
+            padding: 0,
+            child: LinkTile(
+              Icons.speaker_group_outlined,
+              'Bluetooth speakers',
+              '/outputs',
+              detail: 'Play one song on several speakers',
+            ),
+          ),
+          const SizedBox(height: 12),
         Panel(
           padding: 0,
           onTap: () => context.push('/sync'),
