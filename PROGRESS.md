@@ -11,6 +11,14 @@
 
 ## Validation
 
+### Bluetooth speaker beta 0.2.0
+
+- The new **Bluetooth speakers** screen opens pairing settings, the Android media output switcher where available and the iOS system audio picker. Android direct groups request two to four separate media routes. One decoder feeds a renderer per route. Unsupported or redirected groups are rejected.
+- Flutter analysis passed. The universal Android APK built with version code 2 and the same signing certificate as 0.1.0. APK v2 and v3 signature checks, ZIP alignment, embedded licenses and the native routing entry point on all three ABIs were verified.
+- 31 Flutter tests passed with the native clock enabled. Coverage includes the speaker chooser, rejection, pausing before a group change, loss of a route and the iOS picker. Thirteen JVM tests exercised the Kotlin output group with simulated native handles. These tests cannot establish radio support or real acoustic timing.
+- [The iPhone build](https://github.com/subodhingle/sync/actions/runs/51507761733) compiled on macOS. The arm64 check and native clock export checks passed. Verified the downloaded unsigned application bundle, identifier, version 0.2.0 and iOS 15 deployment target. No distribution certificate or Apple account was used.
+- Physical Bluetooth speakers and an iPhone have not been tested. See the [hardware checklist](docs/DEVICE_TESTS.md#multiple-bluetooth-speakers-on-one-phone).
+
 ### Android beta 0.1.0
 
 - The GPLv3 version passed Flutter analysis and all 25 Flutter tests with the native clock enabled. A clean checkout built the universal release APK. Android signing verification passed for APK Signature Schemes v2 and v3 and 16 KB ZIP alignment.
@@ -31,7 +39,7 @@
 | Android debug package | A clean checkout built with API 37 and NDK 28.2.13676358. APK signature and archive integrity passed. Clock, audio, SQLite and Opus shared libraries verified for arm64-v8a, armeabi-v7a and x86_64. |
 | Android release bundle | `flutter build appbundle --release` passed. Verified archive integrity, manifest, classes, bundle configuration and four required native libraries on all three ABIs. The AAB is unsigned and requires an upload key for Play distribution. |
 | Android emulator | Two integration tests passed on an isolated Android 16.1 x86_64 emulator. The checks covered app startup, navigation, calibration controls, native FFI clock lookup, decoder preparation, playback progress and scheduled pause with a seek using a silent buffer. |
-| iOS compilation | See the [macOS build checks](https://github.com/subodhingle/sync/actions/workflows/iphone.yml). Signing and device testing require a Mac and an iPhone. |
+| iOS compilation | Passed for the unsigned 0.2.0 device target. Signing and device testing require a Mac and an iPhone. |
 | Phone runs | Not run. No acoustic, real BLE timing, battery, locked-screen or capacity results. |
 
 ## Remaining work

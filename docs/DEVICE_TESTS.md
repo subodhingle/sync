@@ -41,6 +41,14 @@ These are instructions for a new test run. No physical result is implied. Use [t
 | [ ] | Speaker layouts | Use identifiable user-provided channels. Confirm channel assignment, multiple phones per channel, room gain, custom placement and explicit simulated-surround labeling when applicable. |
 | [ ] | Sixty-minute soak | Use a suitable authorized long source or repeated queue. Sample positions and acoustic timing at regular intervals. Record dropouts, cumulative slope, repeated starts, underruns and battery change. |
 
+## Multiple Bluetooth speakers on one phone
+
+1. Start with the volume low and an authorized local file. Record the phone model, OS, speaker models, media profiles and whether the phone offers system sharing. Test connecting each speaker individually.
+2. Try the system output picker with two speakers. Compare the listed routes to the phone’s media controls and listen separately at each speaker. A group can be reported as one output.
+3. Turn off system sharing. Pause playback, select two independent Bluetooth media outputs and apply the direct group on Android. Check both play the same file. Repeat with three and four outputs only where supported. Verify unsupported or redirected combinations fail before playback.
+4. Pause for more than three seconds, resume, seek, change tracks, and turn one speaker off during playback. Confirm an invalid direct route pauses the group without moving audio to the handset. Reconnect, recheck the group, and verify **Use system audio** restores normal playback.
+5. Check iPhone route changes, dismissal of the picker and reconnection. Where simultaneous routing is unavailable, use a separate phone per speaker. Record acoustic results separately using the procedure below.
+
 ## Calibration and independent acoustic checks
 
 1. Record a baseline with automatic output estimates only. Check the app's displayed route and verify a missing value is distinguishable from a genuine zero. Test ±1, ±5, ±10 ms and range limits. A positive manual delay should move that device later. Reset before comparing baselines.

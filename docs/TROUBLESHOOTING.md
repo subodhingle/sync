@@ -13,3 +13,14 @@
 | First build stalls | Check access to pub.dev, Google's SDK and Maven servers, Maven Central, Gradle and Flutter artifacts. Install the SDK, NDK and CMake from Android Studio. Keep the checkout outside write-protected folders and use a short build path. |
 | iOS permission always declined | Close the project and reopen it with `bash scripts/prepare-iphone.sh` so Swift Package Manager sees the app’s Info.plist. Rebuild and inspect the app permissions in Settings. See the [iPhone guide](IPHONE.md). |
 | Native library missing in desktop tests | Build the native CMake Debug target and expose its DLL or shared library directory to the test process. Mobile apps package the library through the platform projects. |
+
+## Bluetooth speaker groups
+
+| Symptom | What to do |
+| --- | --- |
+| Two paired speakers, one listed | In Bluetooth settings, check that both devices are connected for media. Open **Bluetooth speakers** and tap refresh. Some phones and stereo pairs appear as a single media route. Look for system sharing in Quick Settings. |
+| Media output opens Bluetooth settings | Android’s output switcher is unavailable. On supported phones use the media controls in Quick Settings while playing. |
+| Android rejects a direct group | Stop system sharing, pause SyncWave and try two separately connected speakers. The phone must honor each requested output. If it redirects both streams to one device, use system sharing or a separate phone for each speaker. |
+| Playback stops after disconnecting a speaker | Reconnect it, refresh the list and tap **Recheck group** or select both again. **Use system audio** returns control to Android. Choose the song again if needed. |
+| Speakers sound out of sync | Bluetooth devices can introduce different buffering delays. Use one phone per speaker and calibrate each phone separately. The direct group shares one mix and does not provide per-speaker delay adjustment. |
+| No iPhone group option | Select a supported group in the system picker or use one phone per speaker. The Bluetooth-only party setting joins phones and requires an identical recording on each phone. |

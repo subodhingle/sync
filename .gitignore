@@ -41,6 +41,7 @@ release-output/
 *.apk
 *.aab
 *.ipa
+group-tests.jar
 *.wav
 *.mp3
 *.flac

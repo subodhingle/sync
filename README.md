@@ -1,6 +1,6 @@
 # SyncWave
 
-**[Download for Android](https://github.com/subodhingle/sync/releases/download/v0.1.0/SyncWave.apk)** · **[iPhone setup](docs/IPHONE.md)** · [Share the download page](https://subodhingle.github.io/sync/) · [Release notes and checksums](https://github.com/subodhingle/sync/releases/tag/v0.1.0)
+**[Download for Android](https://github.com/subodhingle/sync/releases/download/v0.2.0/SyncWave.apk)** · **[iPhone setup](docs/IPHONE.md)** · [Share the download page](https://subodhingle.github.io/sync/) · [Release notes and checksums](https://github.com/subodhingle/sync/releases/tag/v0.2.0)
 
 SyncWave turns a group of Android phones and iPhones into synchronized speakers for a recording you select. One phone hosts the timeline. Each speaker buffers locally, measures the host clock and schedules native rendering. No account, cloud service, bundled music or internet connection is required during use.
 
@@ -13,10 +13,23 @@ SyncWave turns a group of Android phones and iPhones into synchronized speakers 
 
 | Phone | How to install |
 | --- | --- |
-| Android 8.1 or newer | Open the [signed universal APK](https://github.com/subodhingle/sync/releases/download/v0.1.0/SyncWave.apk) on your phone and tap **Install**. If prompted, temporarily allow installs from your browser or Files app. See the [installation guide](docs/ANDROID.md). |
+| Android 8.1 or newer | Open the [signed universal APK](https://github.com/subodhingle/sync/releases/download/v0.2.0/SyncWave.apk) on your phone and tap **Install**. If prompted, temporarily allow installs from your browser or Files app. See the [installation guide](docs/ANDROID.md). |
 | iPhone with iOS 15 or newer | Use a Mac, Xcode and your free Apple account to [install SyncWave on your own phone](docs/IPHONE.md). No public TestFlight or App Store build is available yet. |
 
 **Early beta.** Physical phone-to-phone acoustic accuracy, Bluetooth interoperability and long background sessions still need testing. See [progress and limitations](PROGRESS.md). Keep the app open while joining.
+
+## Play one song on multiple Bluetooth speakers
+
+Open **Home → Bluetooth speakers**. Pair the speakers in the phone’s Bluetooth settings and choose one of these methods.
+
+| Method | How it works |
+| --- | --- |
+| Android system sharing | Use **Media output** or your phone’s Quick Settings. Select both speakers on supported phones, then return to SyncWave and play a local track. See [Samsung Dual Audio](https://www.samsung.com/us/support/answer/ANS10003436/) and [Pixel LE Audio sharing](https://support.google.com/pixelphone/answer/16483797?hl=en). |
+| Android direct group, experimental | With system sharing off, pause playback. If the phone reports two or more separate Bluetooth media outputs, select two to four and tap **Use selected speakers**. SyncWave checks the routes silently, then schedules the same decoded audio on every accepted output. Choose **Use system audio** to leave the group. |
+| iPhone | Tap **Choose audio output** and use the iOS audio picker. iOS controls which groups are available. [Share Audio](https://support.apple.com/guide/airpods/share-audio-on-iphone-or-ipad-dev3786f35c8/web) supports certain headphones. It does not group arbitrary Bluetooth speakers. |
+| One phone per speaker | Pair each speaker with a different phone. Follow the party steps below. This works around single-output hardware and allows separate delay calibration on each phone. |
+
+Pairing alone does not guarantee simultaneous playback. [Android’s audio routing policy](https://source.android.com/docs/core/audio/combined-audio-routing) and the phone’s hardware decide whether independent routes are available. Some devices report a group as a single output. The direct group uses a common start time. Speaker buffers and radio conditions can still affect audible timing. See [Bluetooth troubleshooting](docs/TROUBLESHOOTING.md#bluetooth-speaker-groups).
 
 ## First party
 
@@ -67,7 +80,7 @@ Look in `build/app/outputs/flutter-apk/` and `build/app/outputs/bundle/release/`
 
 ### iPhone
 
-Use macOS with Xcode, the iOS SDK, Flutter and Swift Package Manager. The deployment target is iOS 15. Start with the [iPhone source](https://github.com/subodhingle/sync/archive/refs/heads/main.zip) and see the [iPhone setup guide](docs/IPHONE.md) for signing on a free Personal Team. This command prepares the artwork, passes the app's Info.plist to the permission plugin, compiles the unsigned device target and opens Xcode.
+Use macOS with Xcode, the iOS SDK, Flutter and Swift Package Manager. The deployment target is iOS 15. Start with the [iPhone source](https://github.com/subodhingle/sync/releases/download/v0.2.0/SyncWave-source.zip) and see the [iPhone setup guide](docs/IPHONE.md) for signing on a free Personal Team. This command prepares the artwork, passes the app's Info.plist to the permission plugin, compiles the unsigned device target and opens Xcode.
 
 ```sh
 bash scripts/prepare-iphone.sh
@@ -76,6 +89,13 @@ bash scripts/prepare-iphone.sh
 In Xcode choose the Runner target, your team and a unique bundle ID. Review the Audio background mode and privacy declarations. Select a physical iPhone, enable Developer Mode as required, and run. For an archive use `flutter build ipa --release` on a configured signing machine. Allow **Local Network** for LAN and **Bluetooth** for BLE. If declined, enable the relevant switch in iOS Settings. Use the system route picker or Settings to connect an external speaker. Keep discovery in the foreground. Background audio permission does not guarantee that iOS will keep networking active.
 
 ## Reproduce the native and end-to-end tests
+
+The Kotlin checks exercise the production Android output group against simulated device routes. With Kotlin 2.4 and JDK 17 installed, run these from the repository root.
+
+```sh
+kotlinc android/app/src/main/kotlin/io/syncwave/syncwave/OutputGroup.kt test/android/OutputGroupTest.kt -include-runtime -d group-tests.jar
+java -jar group-tests.jar
+```
 
 ```sh
 cmake -S native -B out/native
@@ -107,4 +127,4 @@ The default test command skips the separate native-library session test. For a c
 
 Copyright © 2026 SyncWave contributors. SyncWave is free software under the [GNU General Public License, version 3 only](LICENSE) (SPDX `GPL-3.0-only`). You may use, study, modify and redistribute the software under that license. Distribute covered modifications under GPLv3 and provide the corresponding source when distributing binaries. SyncWave comes without warranty. Third-party components retain [their respective notices](THIRD_PARTY_NOTICES.md).
 
-The [release source](https://github.com/subodhingle/sync/releases/download/v0.1.0/SyncWave-source.zip) includes the Flutter project, native source, build scripts, platform projects and lockfile. Please include a reproducible example in bug reports, and omit private recordings, pairing codes, addresses and signing keys.
+The [release source](https://github.com/subodhingle/sync/releases/download/v0.2.0/SyncWave-source.zip) includes the Flutter project, native source, build scripts, platform projects and lockfile. Please include a reproducible example in bug reports, and omit private recordings, pairing codes, addresses and signing keys.

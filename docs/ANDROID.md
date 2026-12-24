@@ -2,7 +2,7 @@
 
 **Android 8.1 or newer** on ARM64, ARMv7 or x86-64. This beta is distributed through GitHub Releases.
 
-1. Open [the release](https://github.com/subodhingle/sync/releases/tag/v0.1.0) on your phone. Choose **SyncWave.apk**. The APK works across the supported architectures. The ZIP contains source code.
+1. Open [the release](https://github.com/subodhingle/sync/releases/tag/v0.2.0) on your phone. Choose **SyncWave.apk**. The APK works across the supported architectures. Choose SyncWave-source.zip only if you want the source code.
 2. Open the downloaded file. If Android asks, allow the browser or Files app you used to install this app. Leave Play Protect enabled. After installation, turn the temporary permission back off in Settings.
 3. Open SyncWave. Connect both phones to the same Wi-Fi or hotspot. Select **Create Party → Local network** on one phone and **Join Party** on the other. Compare the verification digits before approval. Import an authorized local track on the host.
 
