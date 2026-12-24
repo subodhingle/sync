@@ -1,10 +1,15 @@
 # SyncWave
 
-**[Download for Android](https://github.com/subodhingle/sync/releases/download/v0.1.0/SyncWave.apk)** · **[iPhone setup](docs/IPHONE.md)** · [Release notes and checksums](https://github.com/subodhingle/sync/releases/tag/v0.1.0)
+**[Download for Android](https://github.com/subodhingle/sync/releases/download/v0.1.0/SyncWave.apk)** · **[iPhone setup](docs/IPHONE.md)** · [Share the download page](https://subodhingle.github.io/sync/) · [Release notes and checksums](https://github.com/subodhingle/sync/releases/tag/v0.1.0)
 
 SyncWave turns a group of Android phones and iPhones into synchronized speakers for a recording you select. One phone hosts the timeline. Each speaker buffers locally, measures the host clock and schedules native rendering. No account, cloud service, bundled music or internet connection is required during use.
 
 ## Get the app
+
+<details>
+<summary>Scan to open the download page on your phone</summary>
+<p><a href="https://subodhingle.github.io/sync/"><img src="docs/download-qr.png" alt="QR code for the SyncWave download page" width="164" height="164"></a></p>
+</details>
 
 | Phone | How to install |
 | --- | --- |

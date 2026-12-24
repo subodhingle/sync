@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b13">
   <meta name="description" content="Download SyncWave for Android or build it for iPhone. Play your own music across nearby phones over Wi-Fi, a hotspot or Bluetooth. Free and open source.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>SyncWave · Android download and iPhone setup</title>
   <style>
@@ -104,6 +104,11 @@
     .button:hover { filter: brightness(1.14); transform: translateY(-2px); }
     .button:active { transform: translateY(0); }
     .notes { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+    .steps .notes { margin-top: 1rem; }
+    details { margin-top: .8rem; color: var(--muted); font-size: .92rem; }
+    summary { cursor: pointer; color: var(--accent); padding-block: .6rem; width: fit-content; }
+    summary:hover { color: white; }
+    details img { display: block; border-radius: .6rem; margin-block: .3rem .65rem; }
     .art { width: 100%; overflow: visible; }
     .steps {
       display: grid;
@@ -210,6 +215,11 @@
           </a>
         </div>
         <p class="notes">Android 8.1+ · Signed universal APK<br>iPhone (iOS 15+) · Build with Xcode on a Mac using your Apple Account. App Store and TestFlight builds are unavailable.</p>
+        <details>
+          <summary>Share this page by QR code</summary>
+          <img src="download-qr.png" width="164" height="164" alt="QR code for https://subodhingle.github.io/sync/" loading="lazy">
+          Scan with your phone’s camera to open this page.
+        </details>
       </div>
       <svg class="art" aria-hidden="true" viewBox="0 0 540 410" fill="none">
         <defs>
@@ -263,10 +273,11 @@
       <section aria-labelledby="party">
         <h2 id="party">Play together</h2>
         <ol role="list">
-          <li><span>Connect both phones to the same Wi-Fi or hotspot. On one phone, choose <strong>Create Party</strong> and <strong>Local network</strong>.</span></li>
+          <li><span>Connect both phones to the same Wi-Fi or hotspot. Choose <strong>Create Party → Local network</strong> on the host, then <strong>Devices → Invite speakers</strong>.</span></li>
           <li><span>On the other phone, choose <strong>Join Party</strong> and scan the host’s QR code. Compare codes before approving.</span></li>
           <li><span>On the host, open <strong>Library</strong> and select a recording you have permission to share. Tap the track to start.</span></li>
         </ol>
+        <p class="notes">Using Bluetooth only? Import the same audio file on every phone before playing.</p>
       </section>
     </div>
   </main>
