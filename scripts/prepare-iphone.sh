@@ -20,5 +20,6 @@ flutter build ios --release --no-codesign
 test -f build/ios/iphoneos/Runner.app/Runner
 if [[ "${1:-}" != --build-only ]]; then
   echo 'Select Runner in Xcode, choose a Personal Team, set your unique bundle ID and run on your iPhone.'
-  open ios/Runner.xcworkspace
+  # Give this Xcode process the same permission declarations as the CLI build.
+  open -n -a Xcode --env "PERMISSION_HANDLER_INFO_PLIST=$PERMISSION_HANDLER_INFO_PLIST" "$PWD/ios/Runner.xcworkspace"
 fi

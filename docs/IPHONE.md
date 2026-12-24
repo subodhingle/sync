@@ -11,7 +11,7 @@ There is no public TestFlight or App Store link yet. You can sign and run the so
 ## Install from the source
 
 1. [Download the SyncWave release source](https://github.com/subodhingle/sync/releases/download/v0.1.0/SyncWave-source.zip) on the Mac and unzip it. In Terminal, type `cd ` with a trailing space, drag the extracted folder containing `pubspec.yaml` into Terminal, then press Return.
-2. Run the following command. It resolves the locked packages, prepares the icons, compiles the iOS device build and opens Xcode.
+2. Close any copy of this project already open in Xcode. Run the following command. It resolves the locked packages, prepares the icons, compiles the iOS device build and opens a new Xcode window with the app’s permission settings. Use this command again when reopening the project.
 
    ```bash
    bash scripts/prepare-iphone.sh
