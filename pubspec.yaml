@@ -18,7 +18,6 @@ dependencies:
   permission_handler: ^13.1.1
   record: ^7.2.0
   qr_flutter: ^4.1.0
-  mobile_scanner: ^7.5.1
   battery_plus: ^7.1.2
   nsd: ^5.0.1
   bluetooth_low_energy: ^6.2.1
@@ -35,3 +34,6 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 flutter:
   uses-material-design: true
+  assets:
+    - LICENSE
+    - licenses/

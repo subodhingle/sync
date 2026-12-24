@@ -19,6 +19,8 @@ class MainActivity : FlutterActivity() {
     private val workerThread = HandlerThread("SyncWave decode")
     private lateinit var worker: Handler
     private lateinit var bridge: MethodChannel
+    private lateinit var scanner: MethodChannel
+    private var pendingScan: MethodChannel.Result? = null
     private val manager by lazy { getSystemService(AUDIO_SERVICE) as AudioManager }
     @Volatile private var alive = false
     private var decoder: Decoder? = null
@@ -51,10 +53,44 @@ class MainActivity : FlutterActivity() {
         alive = true
         bridge = MethodChannel(flutterEngine.dartExecutor.binaryMessenger,"syncwave/audio")
         bridge.setMethodCallHandler(::receive)
+        scanner = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "syncwave/qr")
+        scanner.setMethodCallHandler { call, result ->
+            when {
+                call.method != "scan" -> result.notImplemented()
+                pendingScan != null -> result.error("busy", "Scan already running", null)
+                else -> {
+                    pendingScan = result
+                    try {
+                        // FlutterActivity extends Activity, not AndroidX ComponentActivity.
+                        @Suppress("DEPRECATION")
+                        startActivityForResult(Intent(this, PartyCodeActivity::class.java), PartyCodeActivity.REQUEST)
+                    } catch (_: Exception) {
+                        pendingScan = null
+                        result.error("camera", "Camera unavailable", null)
+                    }
+                }
+            }
+        }
         MediaService.dispatch = { command -> if (alive) bridge.invokeMethod("control",command) }
         val filter = IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(noisy,filter,RECEIVER_NOT_EXPORTED)
         else registerReceiver(noisy,filter)
+    }
+
+    @Deprecated("FlutterActivity forwards plugin results through the platform Activity API")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode != PartyCodeActivity.REQUEST || pendingScan == null) {
+            @Suppress("DEPRECATION")
+            super.onActivityResult(requestCode, resultCode, data)
+            return
+        }
+        val result = pendingScan
+        pendingScan = null
+        when (resultCode) {
+            RESULT_OK -> result?.success(data?.getStringExtra(PartyCodeActivity.CODE))
+            RESULT_CANCELED -> result?.success(null)
+            else -> result?.error("camera", "Camera unavailable", null)
+        }
     }
 
     private fun interruptPlayback() {
@@ -246,6 +282,9 @@ class MainActivity : FlutterActivity() {
         unregisterReceiver(noisy)
         MediaService.dispatch = null
         bridge.setMethodCallHandler(null)
+        scanner.setMethodCallHandler(null)
+        pendingScan?.success(null)
+        pendingScan = null
         worker.post { releaseAudio(); workerThread.quitSafely() }
         super.cleanUpFlutterEngine(flutterEngine)
     }

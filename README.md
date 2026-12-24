@@ -1,12 +1,21 @@
-# SyncWave · Sync App
+# SyncWave
+
+**[Download for Android](https://github.com/subodhingle/sync/releases/download/v0.1.0/SyncWave.apk)** · **[iPhone setup](docs/IPHONE.md)** · [Release notes and checksums](https://github.com/subodhingle/sync/releases/tag/v0.1.0)
 
 SyncWave turns a group of Android phones and iPhones into synchronized speakers for a recording you select. One phone hosts the timeline. Each speaker buffers locally, measures the host clock and schedules native rendering. No account, cloud service, bundled music or internet connection is required during use.
 
-**Development build.** A desktop test runs the Flutter session coordinator with three encrypted peers and silent output adapters. Android emulator checks cover startup, navigation and silent scheduled playback using the real native bridge. Phone-to-phone acoustic accuracy, Bluetooth interoperability, long background sessions and iOS compilation are still unverified. See [progress and limitations](PROGRESS.md).
+## Get the app
+
+| Phone | How to install |
+| --- | --- |
+| Android 8.1 or newer | Open the [signed universal APK](https://github.com/subodhingle/sync/releases/download/v0.1.0/SyncWave.apk) on your phone and tap **Install**. If prompted, temporarily allow installs from your browser or Files app. See the [installation guide](docs/ANDROID.md). |
+| iPhone with iOS 15 or newer | Use a Mac, Xcode and your free Apple account to [install SyncWave on your own phone](docs/IPHONE.md). No public TestFlight or App Store build is available yet. |
+
+**Early beta.** Physical phone-to-phone acoustic accuracy, Bluetooth interoperability and long background sessions still need testing. See [progress and limitations](PROGRESS.md). Keep the app open while joining.
 
 ## First party
 
-1. Install the same revision on both phones. Use built-in speakers at a low volume. Join the same non-isolating Wi-Fi or hotspot.
+1. Install the same version on both phones. Use built-in speakers at a low volume. Join the same Wi-Fi or hotspot that allows devices to communicate.
 2. On phone A choose **Create Party → Local network**. Open **Devices → Invite speakers**.
 3. On phone B choose **Join Party**. Scan A's QR code, or enter the displayed IPv4 address, port and PIN. Grant camera access only for QR scanning. Keep the QR and PIN private.
 4. Compare the verification numbers on both phones before tapping **Approve** on A. Do not accept unexpected participants.
@@ -45,10 +54,11 @@ Install the Android SDK platform 37, an appropriate JDK for Gradle 9.5, NDK 28.2
 ```sh
 flutter build apk --debug
 flutter run -d DEVICE_ID
+flutter build apk --release
 flutter build appbundle --release
 ```
 
-Look in `build/app/outputs/flutter-apk/` and `build/app/outputs/bundle/release/`. The release build has no upload key configured. Follow [Flutter's Android signing instructions](https://docs.flutter.dev/deployment/android#sign-the-app) before distributing. Keep signing material outside source control.
+Look in `build/app/outputs/flutter-apk/` and `build/app/outputs/bundle/release/`. Sign your builds using [your own release key](docs/ANDROID.md#building-and-signing-your-own-copy). Private signing material is never included in the repository.
 
 ### iPhone
 
@@ -91,3 +101,9 @@ The default test command skips the separate native-library session test. For a c
 - [Simulated clock results](docs/SIMULATION.md)
 - [Physical measurement template](docs/PERFORMANCE.md)
 - [Dependencies and licenses](THIRD_PARTY_NOTICES.md)
+
+## License
+
+Copyright © 2026 SyncWave contributors. SyncWave is free software under the [GNU General Public License, version 3 only](LICENSE) (SPDX `GPL-3.0-only`). You may use, study, modify and redistribute the software under that license. Distribute covered modifications under GPLv3 and provide the corresponding source when distributing binaries. SyncWave comes without warranty. Third-party components retain [their respective notices](THIRD_PARTY_NOTICES.md).
+
+The [release source](https://github.com/subodhingle/sync/releases/download/v0.1.0/SyncWave-source.zip) includes the Flutter project, native source, build scripts, platform projects and lockfile. Please include a reproducible example in bug reports, and omit private recordings, pairing codes, addresses and signing keys.

@@ -46,6 +46,7 @@ kotlin {
 
 dependencies {
     implementation("com.google.oboe:oboe:1.11.2")
+    implementation("com.google.zxing:core:3.6.0")
 }
 
 flutter {

@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../config/theme.dart';
+import '../../core/protocol.dart';
 import '../../providers/app.dart';
 import '../../widgets/parts.dart';
 
@@ -352,45 +352,82 @@ class QrScanner extends StatefulWidget {
 }
 
 class _QrScannerState extends State<QrScanner> {
-  bool done = false;
+  static const _scanner = MethodChannel('syncwave/qr');
+  bool busy = false;
+  bool denied = false;
+  String? problem;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scan());
+  }
+
+  bool get _active => mounted && ModalRoute.of(context)?.isCurrent == true;
+
+  Future<void> _scan() async {
+    if (!_active || busy) return;
+    setState(() {
+      busy = true;
+      denied = false;
+      problem = null;
+    });
+    try {
+      final access = await Permission.camera.request();
+      if (!_active) return;
+      if (!access.isGranted) {
+        denied = true;
+        problem = 'Allow camera access in settings, or enter the host address and PIN instead.';
+        return;
+      }
+      final code = await _scanner.invokeMethod<String>('scan');
+      if (!_active) return;
+      if (code == null) {
+        context.pop();
+        return;
+      }
+      // Never open arbitrary URLs or echo a scanned PIN in an error message.
+      if (code.length > 256 || !code.startsWith('syncwave://')) {
+        throw const FormatException();
+      }
+      context.pop(Invite.parse(code, '').code);
+    } on FormatException {
+      problem = 'This QR code is not a SyncWave invitation. Scan the code on the host’s Devices screen.';
+    } on Exception {
+      problem = 'The camera could not start. Close other camera apps or enter the host address and PIN.';
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) => PageBody(
     children: [
-      ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: AspectRatio(
-          aspectRatio: 1,
-          child: MobileScanner(
-            onDetect: (capture) {
-              for (final code in capture.barcodes) {
-                if (!done &&
-                    code.format == BarcodeFormat.qrCode &&
-                    code.rawValue != null) {
-                  done = true;
-                  context.pop(code.rawValue);
-                }
-              }
-            },
-            errorBuilder: (_, _) => Center(
-              child: SingleChildScrollView(
-                child: BlankSlate(
-                  Icons.no_photography_outlined,
-                  'Camera unavailable',
-                  'Allow camera access in settings, or return to enter the host address.',
-                  action: OutlinedButton(
-                    onPressed: openAppSettings,
-                    child: const Text('Open settings'),
+      BlankSlate(
+        denied ? Icons.no_photography_outlined : Icons.qr_code_scanner_rounded,
+        denied ? 'Camera access required' : 'Scan a party invitation',
+        problem ?? 'Point your camera at the invitation on the host’s Devices screen. Only scan codes from someone you trust.',
+        action: busy
+            ? const CircularProgressIndicator()
+            : Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                children: [
+                  if (denied)
+                    FilledButton(
+                      onPressed: openAppSettings,
+                      child: const Text('Open settings'),
+                    ),
+                  OutlinedButton(
+                    onPressed: _scan,
+                    child: const Text('Try again'),
                   ),
-                ),
+                ],
               ),
-            ),
-          ),
-        ),
       ),
-      const SizedBox(height: 20),
-      const Text(
-        'Point your camera at the invitation on the host’s Devices screen. Only scan codes from someone you trust.',
+      TextButton(
+        onPressed: () => context.pop(),
+        child: const Text('Back to Join Party'),
       ),
     ],
   );

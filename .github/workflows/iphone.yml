@@ -1,0 +1,62 @@
+name: iPhone build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/iphone.yml'
+      - 'ios/**'
+      - 'native/**'
+      - 'lib/**'
+      - 'licenses/**'
+      - 'LICENSE'
+      - 'pubspec.*'
+      - 'scripts/prepare-iphone.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install verified Flutter stable 3.50.4
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          case "$(uname -m)" in
+            arm64)
+              file=flutter_macos_arm64_3.50.4-stable.zip
+              sha=1a2b7f8d79929ac65234d9e779f88be6f7ef94b1244abd694637c371ed72f8ed ;;
+            x86_64)
+              file=flutter_macos_3.50.4-stable.zip
+              sha=e8bda45ddb055a6358e5d466f98390a713e52de3703980fd248e9660be03a539 ;;
+            *) exit 1 ;;
+          esac
+          curl --fail --location --retry 3 --silent --show-error "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/$file" -o "$file"
+          echo "$sha  $file" | shasum -a 256 -c -
+          unzip -q "$file"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Compile iOS app without signing
+        run: bash scripts/prepare-iphone.sh --build-only
+      - name: Check device architecture and clock exports
+        run: |
+          set -euo pipefail
+          binary=build/ios/iphoneos/Runner.app/Runner
+          xcrun lipo -verify_arch arm64 "$binary"
+          xcrun nm -gU "$binary" > "$RUNNER_TEMP/exports.txt"
+          for sym in sw_create sw_destroy sw_sample; do
+            grep -E " _${sym}$" "$RUNNER_TEMP/exports.txt"
+          done
+          ditto -c -k --keepParent build/ios/iphoneos/Runner.app SyncWave-unsigned-ios.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: SyncWave-unsigned-iOS-build-for-developers
+          path: SyncWave-unsigned-ios.zip
+          if-no-files-found: error
+          retention-days: 7

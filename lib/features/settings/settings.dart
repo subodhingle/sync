@@ -269,10 +269,17 @@ class Settings extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 22),
+      const Text(
+        'SyncWave is free software under GNU GPL version 3. It comes without warranty.',
+      ),
+      const SizedBox(height: 8),
+      const SelectableText('https://github.com/subodhingle/sync'),
       TextButton(
         onPressed: () => showLicensePage(
           context: context,
           applicationName: 'SyncWave',
+          applicationVersion: '0.1.0',
+          applicationLegalese: '© 2026 SyncWave contributors · GPL-3.0-only',
           applicationIcon: const WaveMark(size: 58),
         ),
         child: const Text('Open-source licenses'),

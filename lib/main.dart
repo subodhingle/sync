@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +19,18 @@ import 'widgets/parts.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'SyncWave',
+    ], await rootBundle.loadString('LICENSE'));
+    yield LicenseEntryWithLineBreaks(const [
+      'Google Oboe',
+      'ZXing core',
+    ], await rootBundle.loadString('licenses/Apache-2.0.txt'));
+    yield LicenseEntryWithLineBreaks(const [
+      'Android NDK libc++',
+    ], await rootBundle.loadString('licenses/LLVM.txt'));
+  });
   runApp(const ProviderScope(child: SyncWave()));
 }
 

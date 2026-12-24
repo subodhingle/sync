@@ -7,6 +7,7 @@
 - Shared C++ clock estimation, monotonic frame scheduling, bounded PCM buffering, adaptive read-ahead, resampling, channel mixing and crossfaded corrections.
 - Local and hybrid network joining, BLE-only hash matching, PIN authentication, approval and lock, encrypted transfer, clock probes, readiness barrier, reconnect attempts, late joining, controller delegation and route profiles.
 - Local comparison of user-supplied acoustic references. Optional Opus transport for a limited WAV subset.
+- GPLv3 licensing, in-app notices, Android Camera2 with ZXing, iOS AVFoundation scanning, a Windows release signing helper and an unsigned iPhone build workflow.
 
 ## Validation
 
@@ -30,11 +31,11 @@
 2. Validate real permissions, reconnect behavior, QR scanning, GATT limits and background execution on supported Android and iOS versions. A busy network, a suspended phone or a missing BLE file can delay the barrier. Remove unready members to proceed.
 3. Current transfer requires a complete verified local file. Opus packets are prebuffered, with a canonical 48 kHz stereo PCM16 WAV input restriction. General live progressive playback and gapless switching between separate files remain open. Decoder and surround channel layouts vary by device.
 4. The remote transport delegate does not take over the server, session secrets or host queue. Full host migration is outstanding. Visual positioning does not model room acoustics. Estimated output timing is not a microphone measurement.
-5. Complete signing, store metadata, dependency and independent security review before public binary distribution. The pinned bluetooth_low_energy_android and nsd_android packages still apply the legacy Kotlin Gradle plugin. Flutter warns that later SDKs may require updated versions. Use the tested SDK and recheck before upgrading.
+5. Complete store metadata, Apple distribution signing, dependency review and independent security review before a production launch. The pinned bluetooth_low_energy_android and nsd_android packages still apply the legacy Kotlin Gradle plugin. Flutter warns that later SDKs may require updated versions. Use the tested SDK and recheck before upgrading.
 
 ## Build notes
 
-The Android builds used revision `6ddefe3` and the official checksum-verified Gradle 9.5 binary distribution cached locally. The follow-up changes cover tests and documentation only. The APK and App Bundle are local deliverables. They are excluded from the public source tree.
+These earlier Android development builds used revision `6ddefe3` and the official checksum-verified Gradle 9.5 binary distribution cached locally. The debug APK and unsigned App Bundle are local development files. For the public beta, see [GitHub Releases](https://github.com/subodhingle/sync/releases).
 
 | File | Size in bytes | SHA-256 |
 | --- | ---: | --- |

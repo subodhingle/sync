@@ -14,7 +14,7 @@ The Flutter checkout and downloaded package sources were checked against the ver
 | [permission_handler](https://pub.dev/packages/permission_handler) | 13.1.1 | MIT, platform permissions |
 | [record](https://pub.dev/packages/record) | 7.2.0 | BSD-3-Clause, optional local PCM capture |
 | [qr_flutter](https://pub.dev/packages/qr_flutter) | 4.1.0 | BSD-3-Clause, invite rendering. Older release, widget rendering covered in the host workflow |
-| [mobile_scanner](https://pub.dev/packages/mobile_scanner) | 7.5.1 | BSD-3-Clause wrapper. Android uses Google ML Kit and its separate [terms](https://developers.google.com/ml-kit/terms). Apple uses platform frameworks |
+| [ZXing Core](https://github.com/zxing/zxing) | 3.6.0 | Apache-2.0, Android QR decoding. The iOS scanner uses AVFoundation |
 | [battery_plus](https://pub.dev/packages/battery_plus) | 7.1.2 | BSD-3-Clause, optional status |
 | [nsd](https://pub.dev/packages/nsd) | 5.0.1 | MIT, mDNS and Bonjour |
 | [bluetooth_low_energy](https://pub.dev/packages/bluetooth_low_energy) | 6.2.1 | MIT, Android and iOS central and peripheral roles |

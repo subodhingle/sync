@@ -28,6 +28,16 @@ __pycache__/
 .env*
 *.pem
 *.p8
+*.pfx
+*.pkcs12
+*.dpapi
+*.idsig
+*.key
+*.cer
+*.dSYM
+*.xcarchive
+*.xcuserstate
+release-output/
 *.apk
 *.aab
 *.ipa
