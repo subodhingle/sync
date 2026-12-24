@@ -67,14 +67,10 @@ Look in `build/app/outputs/flutter-apk/` and `build/app/outputs/bundle/release/`
 
 ### iPhone
 
-Use macOS with Xcode, the iOS SDK, Flutter, Swift Package Manager and CocoaPods for plugins that need it. The deployment target is iOS 15. The commands below prepare the artwork and give the permission plugin the correct usage descriptions.
+Use macOS with Xcode, the iOS SDK, Flutter and Swift Package Manager. The deployment target is iOS 15. Start with the [iPhone source](https://github.com/subodhingle/sync/archive/refs/heads/main.zip) and see the [iPhone setup guide](docs/IPHONE.md) for signing on a free Personal Team. This command prepares the artwork, passes the app's Info.plist to the permission plugin, compiles the unsigned device target and opens Xcode.
 
 ```sh
-export PERMISSION_HANDLER_INFO_PLIST="$PWD/ios/Runner/Info.plist"
-flutter pub get
-dart ios/tool/icons.dart
-flutter build ios --debug --no-codesign
-open ios/Runner.xcworkspace
+bash scripts/prepare-iphone.sh
 ```
 
 In Xcode choose the Runner target, your team and a unique bundle ID. Review the Audio background mode and privacy declarations. Select a physical iPhone, enable Developer Mode as required, and run. For an archive use `flutter build ipa --release` on a configured signing machine. Allow **Local Network** for LAN and **Bluetooth** for BLE. If declined, enable the relevant switch in iOS Settings. Use the system route picker or Settings to connect an external speaker. Keep discovery in the foreground. Background audio permission does not guarantee that iOS will keep networking active.

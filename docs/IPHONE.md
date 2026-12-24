@@ -6,11 +6,11 @@ There is no public TestFlight or App Store link yet. You can sign and run the so
 
 - An iPhone with iOS 15 or newer, a Mac and a USB cable.
 - A free Apple account. [Apple’s Personal Team limits](https://developer.apple.com/help/account/basics/about-your-developer-account/) include a seven-day provisioning period. Run the app from Xcode again to renew it.
-- [Xcode](https://developer.apple.com/xcode/) with iOS support and [Flutter for iOS](https://docs.flutter.dev/platform-integration/ios/setup). Use Flutter 3.50.4, Dart 3.14.4 and CocoaPods for plugins that require it. Open Xcode once to install components and complete the setup.
+- [Xcode](https://developer.apple.com/xcode/) with iOS support and [Flutter for iOS](https://docs.flutter.dev/platform-integration/ios/setup). Use Flutter 3.50.4 and Dart 3.14.4. This project uses Swift Package Manager. Open Xcode once to install components and complete the setup.
 
 ## Install from the source
 
-1. [Download the SyncWave release source](https://github.com/subodhingle/sync/releases/download/v0.1.0/SyncWave-source.zip) on the Mac and unzip it. In Terminal, type `cd ` with a trailing space, drag the extracted folder containing `pubspec.yaml` into Terminal, then press Return.
+1. [Download the iPhone project](https://github.com/subodhingle/sync/archive/refs/heads/main.zip) on the Mac and unzip it into a new folder. This includes a Swift Package Manager fix added after the Android beta. In Terminal, type `cd ` with a trailing space, drag the extracted folder containing `pubspec.yaml` into Terminal, then press Return.
 2. Close any copy of this project already open in Xcode. Run the following command. It resolves the locked packages, prepares the icons, compiles the iOS device build and opens a new Xcode window with the app’s permission settings. Use this command again when reopening the project.
 
    ```bash

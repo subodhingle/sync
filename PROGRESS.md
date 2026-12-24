@@ -11,6 +11,15 @@
 
 ## Validation
 
+### Android beta 0.1.0
+
+- The GPLv3 version passed Flutter analysis and all 25 Flutter tests with the native clock enabled. A clean checkout built the universal release APK. Android signing verification passed for APK Signature Schemes v2 and v3 and 16 KB ZIP alignment.
+- Verified package name `io.syncwave.syncwave`, version 0.1.0 (1), minimum API 27 and target API 37. The release contains the clock, native renderer, SQLite and Opus for all three supported ABIs. License assets match the source and the Flutter notices include libopus.
+- A fresh installation on a temporary Android 16.1 x86-64 emulator reached onboarding, permissions, the party dashboard, settings and the open-source license list. The emulator's system UI briefly stopped responding during cold boot and recovered. No SyncWave crash was observed. Physical phones and the new camera flow still require validation.
+- The [release](https://github.com/subodhingle/sync/releases/tag/v0.1.0) includes the signed APK, corresponding source, GPLv3 and SHA-256 checksums. The [download page](https://subodhingle.github.io/sync/) includes a QR code that resolves to the same HTTPS URL.
+
+### Development and device checks
+
 | Check | Result |
 | --- | --- |
 | Flutter doctor | Flutter stable 3.50.4 and Android toolchain detected. No mobile device was attached. Windows desktop toolchain warnings do not affect the standalone MSVC checks. |
@@ -22,7 +31,7 @@
 | Android debug package | A clean checkout built with API 37 and NDK 28.2.13676358. APK signature and archive integrity passed. Clock, audio, SQLite and Opus shared libraries verified for arm64-v8a, armeabi-v7a and x86_64. |
 | Android release bundle | `flutter build appbundle --release` passed. Verified archive integrity, manifest, classes, bundle configuration and four required native libraries on all three ABIs. The AAB is unsigned and requires an upload key for Play distribution. |
 | Android emulator | Two integration tests passed on an isolated Android 16.1 x86_64 emulator. The checks covered app startup, navigation, calibration controls, native FFI clock lookup, decoder preparation, playback progress and scheduled pause with a seek using a silent buffer. |
-| iOS compilation | Not run. Swift syntax and Apple project XML checked on Windows. Requires macOS and Xcode. |
+| iOS compilation | See the [macOS build checks](https://github.com/subodhingle/sync/actions/workflows/iphone.yml). Signing and device testing require a Mac and an iPhone. |
 | Phone runs | Not run. No acoustic, real BLE timing, battery, locked-screen or capacity results. |
 
 ## Remaining work

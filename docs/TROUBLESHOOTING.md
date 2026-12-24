@@ -11,5 +11,5 @@
 | Calibration rejects a measurement | Confirm consent and microphone access. Use a distinctive existing recording, silence other sources and avoid moving the phone. Disable system audio enhancements if appropriate. Reject suspicious matches. |
 | Playback pauses on lock or interruption | Restart from the foreground. Check focus, route, media permissions and battery saver. Network work can be suspended by the OS even while audio continues. |
 | First build stalls | Check access to pub.dev, Google's SDK and Maven servers, Maven Central, Gradle and Flutter artifacts. Install the SDK, NDK and CMake from Android Studio. Keep the checkout outside write-protected folders and use a short build path. |
-| iOS permission always declined | Check the usage descriptions and SwiftPM environment in the README, rebuild before opening Xcode, then inspect app permissions in Settings. |
+| iOS permission always declined | Close the project and reopen it with `bash scripts/prepare-iphone.sh` so Swift Package Manager sees the app’s Info.plist. Rebuild and inspect the app permissions in Settings. See the [iPhone guide](IPHONE.md). |
 | Native library missing in desktop tests | Build the native CMake Debug target and expose its DLL or shared library directory to the test process. Mobile apps package the library through the platform projects. |
